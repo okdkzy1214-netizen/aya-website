@@ -177,6 +177,19 @@ section h2::after{content:"";display:block;width:44px;height:3px;border-radius:2
 @media(min-width:1280px){.wrap{max-width:1240px}.hero .two{gap:64px}.hero figure>img.main{aspect-ratio:4/3.4}}
 @media(min-width:1700px){html{zoom:1.15}}
 @media(min-width:2200px){html{zoom:1.35}}
+@media(min-width:1100px){
+#menu [data-tabs]>.tabs{display:none}
+#menu [data-tabs]{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start;margin-top:30px}
+#menu [data-tabs] [data-panel][hidden]{display:block!important}
+#menu [data-panel]{background:#fff;border:1px solid #eadfce;border-radius:16px;padding:26px 30px 24px;box-shadow:0 2px 12px rgba(60,40,20,.05)}
+#menu .jp{margin-top:0}#menu .cat{display:block}
+#menu .mgrid{grid-template-columns:1fr;gap:16px}
+#menu .mpics{position:static;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+#menu .zoom.wide{grid-column:auto}
+#menu .zoom img,#menu .zoom.wide img{aspect-ratio:1;height:auto;max-height:none;object-fit:cover;object-position:top}
+#menu .zoom::after{width:28px;height:28px;font-size:14px;right:6px;bottom:6px}
+}
+.cat{display:none;font-size:28px;line-height:1.2;margin-bottom:0}
 </style></head><body>
 <div class="notice" id="notice" hidden></div>
 <header class="vc"><div class="wrap"><a class="biglogo" href="#top"><img src="https://static.wixstatic.com/media/6c1932_722c81bd15e34d63b32030eb4641048d~mv2.png/v1/fit/w_360,h_360,q_85,enc_auto/6c1932_722c81bd15e34d63b32030eb4641048d~mv2.png" alt="AYA Japanese Kitchen &amp; Craft"></a><nav aria-label="Hoofdmenu"><a href="#menu">Menu</a><a href="#thee">Onze thee</a><a href="#winkel">Winkel</a><a href="#workshops">Workshops</a><a href="#over">Over ons</a><a href="#contact">Contact</a></nav><div class="follow"><small>Volg ons</small><div class="socs "><a class="soc-a" href="https://www.instagram.com/aya_enschede" target="_blank" rel="noopener" aria-label="Instagram"><i style="background:radial-gradient(circle at 28% 108%,#ffd776 0,#f3772e 24%,#d62976 52%,#962fbf 76%,#4f5bd5)"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="4.2" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="16.1" cy="7.9" r="1.15" fill="#fff"/></svg></i></a><a class="soc-a" href="https://www.tiktok.com/@aya.enschede" target="_blank" rel="noopener" aria-label="TikTok"><i style="background:#010101"><svg viewBox="0 0 24 24"><path d="M13.2 4.5h2.5c.2 1.9 1.6 3.4 3.5 3.6v2.6c-1.3 0-2.5-.4-3.5-1.1v5.2a4.7 4.7 0 1 1-4.7-4.7c.25 0 .5.02.74.06v2.7a2.1 2.1 0 1 0 1.46 2z" fill="#fff"/></svg></i></a><a class="soc-a" href="https://youtube.com/@aya-enschede" target="_blank" rel="noopener" aria-label="YouTube"><i style="background:#e52d27"><svg viewBox="0 0 24 24"><rect x="4" y="6.8" width="16" height="10.4" rx="3" fill="#fff"/><path d="M10.4 9.5v5l4.4-2.5z" fill="#e52d27"/></svg></i></a><a class="soc-a" href="https://maps.app.goo.gl/Zi8TGBt6419NBGP7A" target="_blank" rel="noopener" aria-label="Route"><i style="background:#014b3f"><svg viewBox="0 0 24 24"><path d="M12 4a5.6 5.6 0 0 0-5.6 5.6c0 4 5.6 10.4 5.6 10.4s5.6-6.4 5.6-10.4A5.6 5.6 0 0 0 12 4z" fill="#fff"/><circle cx="12" cy="9.6" r="2.1" fill="#014b3f"/></svg></i></a></div></div><a class="lang" href="en.html" hreflang="en">EN</a><button class="burger" type="button" aria-label="Menu">☰</button></div></header>
@@ -295,6 +308,7 @@ var naam=[f.voornaam.value,f.tussen.value,f.achternaam.value].map(function(s){re
 var r=[en?'Hello AYA,':'Hallo AYA,',f.bericht.value.trim(),'',naam];if(f.email.value.trim())r.push(f.email.value.trim());
 window.open('https://wa.me/31685394429?text='+encodeURIComponent(r.join('\n')),'_blank','noopener')})})();</script>
 <script>(function(){var h=document.querySelector('header.vc'),k=false;function f(){var y=scrollY;if(!k&&y>150)h.classList.add('klein'),k=true;else if(k&&y<30)h.classList.remove('klein'),k=false}addEventListener('scroll',f,{passive:true});f()})();</script><script id="polish-js">(function(){
+document.querySelectorAll('#menu [data-panel]').forEach(function(p){var b=document.querySelector('#menu [data-tab="'+p.dataset.panel+'"]');if(!b)return;var h=document.createElement('h3');h.className='cat';h.textContent=b.textContent;p.insertBefore(h,p.firstChild)});
 var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!rm&&'IntersectionObserver' in window){var els=document.querySelectorAll('section h2,.lead,.stappen li,.card,.soep,.tabs,.car,.hours,.verzoek,.clip,.overfoto');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
