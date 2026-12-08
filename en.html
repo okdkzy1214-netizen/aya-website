@@ -164,7 +164,7 @@ section h2::after{content:"";display:block;width:44px;height:3px;border-radius:2
 .zoom::after{content:"⤢";position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:17px;color:var(--ink);box-shadow:0 3px 10px rgba(0,0,0,.15)}
 .track img{transition:transform .5s}.track figure{overflow:hidden;border-radius:12px}.track figure:hover img{transform:scale(1.04)}
 /* about photo */
-.overfoto img{width:100%;aspect-ratio:4/3.3;object-fit:cover;border-radius:220px 220px 14px 14px;box-shadow:0 20px 44px rgba(60,40,20,.18)}
+.overfoto img{width:100%;height:auto;aspect-ratio:4/3.3;object-fit:cover;border-radius:220px 220px 14px 14px;box-shadow:0 20px 44px rgba(60,40,20,.18)}
 #over .wrap.two{max-width:1120px!important}
 /* hours: today highlighted */
 .hours tr.vandaag td{color:var(--green);font-weight:700}
@@ -173,7 +173,7 @@ section h2::after{content:"";display:block;width:44px;height:3px;border-radius:2
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-@media(max-width:900px){body{font-size:16.5px}.lead{font-size:17px}.mpics{position:static}.zoom.wide img{max-height:260px}.overfoto{max-width:520px}}
+@media(max-width:900px){.mpics{grid-template-columns:1fr 1fr}.zoom.wide{grid-column:auto}.zoom.wide img{max-height:190px!important;aspect-ratio:1}body{font-size:16.5px}.lead{font-size:17px}.mpics{position:static}.zoom.wide img{max-height:260px}.overfoto{max-width:520px}}
 </style>
 </head><body>
 <div class="notice" id="notice" hidden></div>
