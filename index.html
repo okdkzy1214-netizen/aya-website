@@ -242,12 +242,11 @@ window.SOEP = {
     De vaste openingstijden (wo t/m za) staan hier niet in.
 */
 window.TIJDEN = `
-11-12-2026  15:00-19:00
-12-12-2026  gesloten
 16-12-2026  gesloten
+17-12-2026  15:00-18:00
 18-12-2026  15:00-19:00
 19-12-2026  12:00-15:00
-20-12-2026 t/m 04-01-2027  gesloten
+20-12-2026 t/m 05-01-2027  gesloten
 `;
 </script>
 <script>
@@ -284,7 +283,7 @@ komt.forEach(function(r){var li=document.createElement('li'),a=document.createEl
  b.textContent=r.t?r.t[0]+' – '+r.t[1]:(EN?'closed':'gesloten');li.appendChild(a);li.appendChild(b);lijst.appendChild(li)});
 blok.hidden=!komt.length;
 var dicht=komt.filter(function(r){return !r.t&&r.tot>r.van&&r.van<=straks})[0],balk=document.getElementById('notice');
-if(dicht){balk.textContent=EN?'AYA is closed from '+lang(dicht.van)+' to '+lang(dicht.tot)+' inclusive.':'AYA is gesloten van '+lang(dicht.van)+' tot en met '+lang(dicht.tot)+'.';balk.hidden=false}
+if(dicht){var wn=Math.round((new Date(dicht.tot+'T12:00:00Z')-base)/864e5)+1,wo;while(wn<800&&!(wo=dag(wn)).t)wn++;var weer=wo&&wo.t?(EN?' We are open again from '+lang(wo.k)+'.':' Vanaf '+lang(wo.k)+' zijn we weer open.'):'';balk.textContent=(EN?'AYA is closed from '+lang(dicht.van)+' to '+lang(dicht.tot)+' inclusive.':'AYA is gesloten van '+lang(dicht.van)+' tot en met '+lang(dicht.tot)+'.')+weer;balk.hidden=false}
 document.querySelectorAll('[data-tabs]').forEach(function(w){var b=w.querySelectorAll('[data-tab]'),q=w.querySelectorAll('[data-panel]');b.forEach(function(x){x.onclick=function(){b.forEach(function(y){y.classList.toggle('on',y===x);y.setAttribute('aria-selected',y===x)});q.forEach(function(z){z.hidden=z.dataset.panel!==x.dataset.tab})}})});
 var fb=document.querySelectorAll('#filter button');function filt(f){fb.forEach(function(y){y.classList.toggle('on',y.dataset.f===f)});document.querySelectorAll('.prod').forEach(function(c){c.hidden=c.dataset.cat!==f})}
 fb.forEach(function(b){b.onclick=function(){filt(b.dataset.f)}});filt('thee');
