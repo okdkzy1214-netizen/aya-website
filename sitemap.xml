@@ -18,4 +18,18 @@
     <loc>https://www.ayaorigamitea.nl/links/</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
+  <url>
+    <loc>https://www.ayaorigamitea.nl/groepsworkshops/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.ayaorigamitea.nl/groepsworkshops/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ayaorigamitea.nl/group-workshops/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ayaorigamitea.nl/groepsworkshops/"/>
+  </url>
+  <url>
+    <loc>https://www.ayaorigamitea.nl/group-workshops/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.ayaorigamitea.nl/groepsworkshops/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ayaorigamitea.nl/group-workshops/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ayaorigamitea.nl/groepsworkshops/"/>
+  </url>
 </urlset>
