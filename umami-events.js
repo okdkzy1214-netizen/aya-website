@@ -3,6 +3,24 @@
    Event names are in Japanese so the shop owner can read the Umami dashboard directly. */
 (function () {
   'use strict';
+  /* TIJDELIJK: debug-overlay met ?umamidebug */
+  if (/umamidebug/.test(location.search)) {
+    var box = document.createElement('pre');
+    box.id = 'umdbg';
+    box.style.cssText = 'position:fixed;left:0;bottom:0;z-index:99999;background:#fff;color:#000;font:12px monospace;max-height:45vh;overflow:auto;margin:0;padding:6px;border:2px solid red;width:60vw';
+    document.addEventListener('DOMContentLoaded', function () { document.body.appendChild(box); });
+    var of = window.fetch;
+    window.fetch = function (u, o) {
+      var b = o && o.body ? String(o.body) : '';
+      return of.apply(this, arguments).then(function (r) {
+        if (/api\/send/.test(String(u))) r.clone().text().then(function (t) {
+          var n = ''; try { var j = JSON.parse(b); n = j.type + ' ' + (j.payload.name || j.payload.url); } catch (e) {}
+          box.textContent += r.status + ' ' + n + ' -> ' + t.slice(0, 60) + '\n';
+        });
+        return r;
+      });
+    };
+  }
   var wachtrij = [];
   function stuur(naam, data) {
     if (window.umami && typeof window.umami.track === 'function') window.umami.track(naam, data);
