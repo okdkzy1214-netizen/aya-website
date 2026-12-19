@@ -72,6 +72,7 @@
   function soort(a) {
     var h = a.getAttribute('href') || '';
     if (a.hasAttribute('data-loc')) return '出張ワークショップ相談';
+    if (a.hasAttribute('data-cbon')) return 'ギフト券の予約(WhatsApp)';
     if (/wa\.me\//.test(h)) return 'WhatsApp';
     if (/maps\.app\.goo\.gl|google\.[a-z.]+\/maps/.test(h)) return 'Googleマップ';
     if (/instagram\.com/.test(h)) return 'Instagram';
